@@ -1,0 +1,9 @@
+node_modules
+dist
+tsconfig.tsbuildinfo
+scripts
+*.md
+.env
+.env.*
+.gitignore
+*.log

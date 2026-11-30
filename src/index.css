@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline-offset: 1px;
+}
+
+::selection {
+  background: theme('colors.accent.tint');
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+
+  .btn {
+    @apply inline-flex h-8 shrink-0 items-center whitespace-nowrap justify-center gap-1.5 rounded border border-transparent px-2.5 text-sm font-medium text-ink-2 transition-colors;
+    @apply hover:bg-sunken hover:text-ink disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  .btn-outline {
+    @apply border-line-strong bg-paper text-ink hover:bg-sunken;
+  }
+
+  .btn-primary {
+    @apply border-accent bg-accent text-paper hover:border-accent-strong hover:bg-accent-strong hover:text-paper;
+  }
+
+  .btn-on {
+    @apply bg-ink text-paper hover:bg-ink hover:text-paper;
+  }
+  .btn-sm {
+    @apply h-6 px-2 text-xs;
+  }
+
+  .field {
+    @apply h-8 w-full rounded border border-line-strong bg-paper px-2 font-mono text-sm text-ink transition-colors;
+    @apply placeholder:font-sans placeholder:text-ink-3 hover:border-ink-3 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent;
+    @apply disabled:cursor-not-allowed disabled:bg-chrome disabled:text-ink-3 disabled:hover:border-line-strong;
+  }
+
+  .heading {
+    @apply text-sm font-semibold tracking-tight text-ink;
+  }
+  .label {
+    @apply text-xs font-medium text-ink-2;
+  }
+  .hint {
+    @apply text-xs text-ink-3;
+  }
+}
