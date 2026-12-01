@@ -134,7 +134,7 @@ wss.on('connection', (ws) => {
         console.log(`[mock] DRC_FAILED ${violations.map((v) => v.code).join(',')}`);
         return send(ws, { type: 'DRC_FAILED', opId: msg.opId, revision, message: violations[0].message, violations });
       }
-      commit(msg.op, { actor: 'human', label: msg.label, sender: ws, opId: msg.opId });
+      commit(msg.op, { actor: msg.actor === 'ai' ? 'ai' : 'human', label: msg.label, sender: ws, opId: msg.opId });
     } else if (msg.type === 'prompt') {
       aiRespond(msg.text);
     }
